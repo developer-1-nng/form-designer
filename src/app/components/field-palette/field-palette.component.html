@@ -1,0 +1,27 @@
+<aside class="palette">
+  <div class="palette-header">
+    <mat-icon>widgets</mat-icon>
+    <span>Field Palette</span>
+  </div>
+
+  <div class="palette-scroll">
+    @for (group of groups; track group) {
+      <div class="group-label">{{ group }}</div>
+      @for (item of getGroup(group); track item.type) {
+        <div
+          class="field-item"
+          draggable="true"
+          (dragstart)="onDragStart($event, item.type)"
+          [matTooltip]="item.label"
+          matTooltipPosition="right"
+        >
+          <div class="field-icon" [style.background]="item.color + '22'" [style.color]="item.color">
+            <mat-icon>{{ item.matIcon }}</mat-icon>
+          </div>
+          <span class="field-label">{{ item.label }}</span>
+          <mat-icon class="drag-handle">drag_indicator</mat-icon>
+        </div>
+      }
+    }
+  </div>
+</aside>

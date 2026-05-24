@@ -1,0 +1,92 @@
+<div class="canvas-area"
+  (dragover)="onCanvasDragOver($event)"
+  (dragleave)="dragOverNew.set(false)"
+  (drop)="onCanvasDrop($event)"
+>
+  <div class="canvas-inner">
+
+    <!-- Empty state -->
+    @if (svc.rows().length === 0) {
+      <div class="canvas-empty">
+        <div class="empty-icon">
+          <mat-icon>dashboard_customize</mat-icon>
+        </div>
+        <h3>Drag fields here to build your form</h3>
+        <p>Or click <strong>Sample Form</strong> in the toolbar to load a demo</p>
+        <button mat-stroked-button (click)="svc.loadSample()" class="empty-cta">
+          <mat-icon>auto_awesome</mat-icon>
+          Load Sample Form
+        </button>
+      </div>
+    }
+
+    <!-- Rows -->
+    @for (row of svc.rows(); track row.id; let ri = $index) {
+      <div
+        class="canvas-row"
+        [class.drag-over]="dragOverRowId() === row.id"
+        (dragover)="onRowDragOver($event, row.id)"
+        (dragleave)="onRowDragLeave(row.id)"
+        (drop)="onRowDrop($event, row.id)"
+      >
+        <!-- Row toolbar -->
+        <div class="row-toolbar">
+          <span class="row-label">
+            <mat-icon>drag_handle</mat-icon>
+            Row {{ ri + 1 }}
+          </span>
+          <div class="col-picker">
+            <span class="col-picker-label">Columns:</span>
+            @for (c of [1, 2, 3]; track c) {
+              <button
+                mat-icon-button
+                class="col-btn"
+                [class.active]="row.cols === c"
+                [matTooltip]="c + ' column' + (c > 1 ? 's' : '')"
+                (click)="setRowCols(row.id, c)"
+              >
+                <mat-icon>{{
+                  c === 1 ? 'crop_portrait' : c === 2 ? 'grid_view' : 'view_week'
+                }}</mat-icon>
+              </button>
+            }
+          </div>
+          <button mat-icon-button class="remove-row-btn" matTooltip="Remove row" (click)="svc.removeRow(row.id)">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+
+        <!-- Fields grid -->
+        <div class="fields-grid" [ngClass]="gridClass(row)">
+          @for (field of row.fields; track field.id) {
+            <app-field-card
+              [field]="field"
+              [selected]="svc.selectedFieldId() === field.id"
+              (clicked)="svc.selectedFieldId.set(field.id)"
+              (removed)="svc.removeField(row.id, field.id)"
+            />
+          }
+          @if (row.fields.length === 0) {
+            <div class="empty-row-hint">
+              <mat-icon>add</mat-icon>
+              Drop a field here
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Drop zone for new row -->
+    <div class="drop-zone" [class.active]="dragOverNew()">
+      <mat-icon>add_circle_outline</mat-icon>
+      Drop here to add a new row
+    </div>
+
+    <!-- Add empty row button -->
+    <button mat-stroked-button class="add-row-btn" (click)="svc.addRow()">
+      <mat-icon>add</mat-icon>
+      Add Empty Row
+    </button>
+
+  </div>
+</div>

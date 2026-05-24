@@ -1,0 +1,119 @@
+/* Styles moved from inline topbar component */
+.topbar {
+  height: 56px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, .3);
+}
+
+.logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font);
+  letter-spacing: -.3px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--mono);
+  background: var(--blue-light);
+  color: var(--blue);
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--blue-mid);
+}
+
+.tab-group {
+  display: flex;
+  gap: 2px;
+  background: var(--bg3);
+  border-radius: 11px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  margin-left: 12px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text3);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all .15s;
+}
+
+.tab-btn:hover {
+  color: var(--text2);
+  background: var(--bg2);
+}
+
+.tab-btn.active {
+  background: #fff;
+  color: var(--blue);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-right: 4px;
+}
+
+.sample-btn {
+  color: var(--teal) !important;
+  border-color: #99e6df !important;
+}
+
+button[mat-stroked-button],
+button[mat-flat-button] {
+  font-size: 13px !important;
+}

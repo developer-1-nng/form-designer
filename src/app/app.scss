@@ -1,0 +1,24 @@
+.app-shell {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: var(--font);
+}
+
+.design-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 1rem;
+    justify-content: center;
+}
+
+.tab-view {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    justify-content: center;
+}

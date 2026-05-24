@@ -1,0 +1,56 @@
+<header class="topbar">
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-icon">
+      <mat-icon>dashboard_customize</mat-icon>
+    </div>
+    <span class="logo-text">FormDesigner</span>
+  </div>
+
+  <mat-divider [vertical]="true" class="sep"></mat-divider>
+
+  <span class="badge">Angular · Material 3</span>
+
+  <!-- Tabs -->
+  <nav class="tab-nav">
+    <button class="tab-btn" [class.active]="activeTab===0" (click)="setTab(0)">
+      <mat-icon>design_services</mat-icon> Design
+    </button>
+    <button class="tab-btn" [class.active]="activeTab===1" (click)="setTab(1)">
+      <mat-icon>visibility</mat-icon> Preview
+    </button>
+    <button class="tab-btn" [class.active]="activeTab===2" (click)="setTab(2)">
+      <mat-icon>data_object</mat-icon> Schema
+    </button>
+  </nav>
+
+  <span class="spacer"></span>
+
+  <!-- Stats -->
+  <span class="stats-chip">
+    <mat-icon>layers</mat-icon>
+    {{ svc.rows().length }} rows · {{ svc.fieldCount() }} fields
+  </span>
+
+  <!-- Actions -->
+  <button mat-icon-button matTooltip="Clear canvas" (click)="svc.clearCanvas()" class="icon-action">
+    <mat-icon>delete_sweep</mat-icon>
+  </button>
+
+  <button mat-stroked-button matTooltip="Load sample form" (click)="svc.loadSample()" class="action-btn sample-btn">
+    <mat-icon>auto_awesome</mat-icon>
+    Sample
+  </button>
+
+  <button mat-flat-button matTooltip="Switch to preview" (click)="setTab(1)" class="action-btn preview-btn">
+    <mat-icon>play_arrow</mat-icon>
+    Preview
+  </button>
+
+  <mat-divider [vertical]="true" class="sep"></mat-divider>
+
+  <!-- Theme toggle -->
+  <button mat-icon-button (click)="svc.toggleTheme()" [matTooltip]="svc.isDark() ? 'Switch to light mode' : 'Switch to dark mode'" class="theme-btn">
+    <mat-icon>{{ svc.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+</header>

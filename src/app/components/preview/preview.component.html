@@ -1,0 +1,144 @@
+<div class="preview-area">
+  @if (svc.rows().length === 0) {
+    <div class="preview-empty">
+      <mat-icon>preview</mat-icon>
+      <h3>Nothing to preview yet</h3>
+      <p>Go to the Design tab and add some fields to your form</p>
+      <button mat-flat-button color="primary" (click)="svc.loadSample()">
+        <mat-icon>auto_awesome</mat-icon> Load Sample Form
+      </button>
+    </div>
+  } @else {
+    <div class="preview-container">
+      <div class="preview-header">
+        <h2>Form Preview</h2>
+        <p>Interactive preview — exactly how users will see your form</p>
+      </div>
+
+      <div class="preview-card">
+        @for (row of svc.rows(); track row.id) {
+          <div class="preview-row" [style.grid-template-columns]="gridStyle(row.cols)">
+            @for (field of row.fields; track field.id) {
+              <div class="preview-field">
+
+                @switch (field.type) {
+                  @case ('divider') {
+                    <mat-divider style="margin: 8px 0"></mat-divider>
+                  }
+                  @case ('heading') {
+                    <div class="preview-heading" [style.font-size]="headingSize(field.config.size)">
+                      {{ field.config.text }}
+                    </div>
+                  }
+                  @case ('paragraph') {
+                    <p class="preview-para">{{ field.config.text }}</p>
+                  }
+                  @case ('toggle') {
+                    <div class="toggle-field">
+                      <mat-slide-toggle color="primary" [checked]="!!field.config.defaultOn">
+                        {{ field.config.label }}
+                      </mat-slide-toggle>
+                      @if (field.config.helpText) {
+                        <div class="help-text">{{ field.config.helpText }}</div>
+                      }
+                    </div>
+                  }
+                  @case ('radio') {
+                    <mat-form-field appearance="outline" class="full-width">
+                      <mat-label>{{ field.config.label }}<span *ngIf="field.config.required"> *</span></mat-label>
+                      <mat-select>
+                        @for (opt of field.config.options || []; track opt) {
+                          <mat-option [value]="opt">{{ opt }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  }
+                  @case ('checkbox') {
+                    <div class="check-group">
+                      <label class="check-label">{{ field.config.label }}<span *ngIf="field.config.required" class="req"> *</span></label>
+                      <div class="check-items" [style.flex-direction]="field.config.layout === 'horizontal' ? 'row' : 'column'">
+                        @for (opt of field.config.options || []; track opt) {
+                          <mat-checkbox color="primary">{{ opt }}</mat-checkbox>
+                        }
+                      </div>
+                      @if (field.config.helpText) {
+                        <div class="help-text">{{ field.config.helpText }}</div>
+                      }
+                    </div>
+                  }
+                  @case ('range') {
+                    <div class="range-field">
+                      <div class="range-header">
+                        <label class="check-label">{{ field.config.label }}</label>
+                        <span class="range-val">{{ getRangeValue(field.id, field.config.defaultVal) }}</span>
+                      </div>
+                      <mat-slider [min]="field.config.min" [max]="field.config.max" [step]="field.config.step" color="primary" style="width:100%">
+                        <input matSliderThumb [value]="getRangeValue(field.id, field.config.defaultVal)" (valueChange)="setRangeValue(field.id, $event)" />
+                      </mat-slider>
+                      @if (field.config.helpText) {
+                        <div class="help-text">{{ field.config.helpText }}</div>
+                      }
+                    </div>
+                  }
+                  @case ('file') {
+                    <div class="file-field">
+                      <label class="check-label">{{ field.config.label }}<span *ngIf="field.config.required" class="req"> *</span></label>
+                      <div class="file-drop">
+                        <mat-icon>upload_file</mat-icon>
+                        <div>Click to upload{{ field.config.multiple ? ' (multiple)' : '' }}</div>
+                        @if (field.config.accept && field.config.accept !== '*') {
+                          <div class="file-accept">{{ field.config.accept }}</div>
+                        }
+                      </div>
+                      @if (field.config.helpText) {
+                        <div class="help-text">{{ field.config.helpText }}</div>
+                      }
+                    </div>
+                  }
+                  @case ('textarea') {
+                    <mat-form-field appearance="outline" class="full-width">
+                      <mat-label>{{ field.config.label }}<span *ngIf="field.config.required"> *</span></mat-label>
+                      <textarea matInput [rows]="field.config.rows || 4" [placeholder]="field.config.placeholder || ''" [disabled]="!!field.config.disabled"></textarea>
+                      @if (field.config.helpText) { <mat-hint>{{ field.config.helpText }}</mat-hint> }
+                    </mat-form-field>
+                  }
+                  @case ('select') {
+                    <mat-form-field appearance="outline" class="full-width">
+                      <mat-label>{{ field.config.label }}<span *ngIf="field.config.required"> *</span></mat-label>
+                      <mat-select [disabled]="!!field.config.disabled">
+                        @for (opt of field.config.options || []; track opt) {
+                          <mat-option [value]="opt">{{ opt }}</mat-option>
+                        }
+                      </mat-select>
+                      @if (field.config.helpText) { <mat-hint>{{ field.config.helpText }}</mat-hint> }
+                    </mat-form-field>
+                  }
+                  @default {
+                    <mat-form-field appearance="outline" class="full-width">
+                      <mat-label>{{ field.config.label }}<span *ngIf="field.config.required"> *</span></mat-label>
+                      <input matInput
+                        [type]="field.type === 'password' ? 'password' : field.type === 'number' ? 'number' : field.type === 'email' ? 'email' : field.type === 'date' ? 'date' : 'text'"
+                        [placeholder]="field.config.placeholder || ''"
+                        [disabled]="!!field.config.disabled" />
+                      @if (field.config.helpText) { <mat-hint>{{ field.config.helpText }}</mat-hint> }
+                    </mat-form-field>
+                  }
+                }
+
+              </div>
+            }
+          </div>
+        }
+
+        <div class="preview-actions">
+          <button mat-stroked-button class="reset-btn">
+            <mat-icon>restart_alt</mat-icon> Reset
+          </button>
+          <button mat-flat-button class="submit-btn">
+            <mat-icon>send</mat-icon> Submit Form
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

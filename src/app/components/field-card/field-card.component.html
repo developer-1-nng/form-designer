@@ -1,0 +1,68 @@
+<div
+  class="field-card"
+  [class.selected]="selected()"
+  (click)="clicked.emit()"
+  [style.--field-color]="color"
+>
+  <!-- Type badge -->
+  <span class="type-badge" [style.background]="color + '22'" [style.color]="color">
+    <mat-icon>{{ matIcon }}</mat-icon>
+    {{ field().type }}
+  </span>
+
+  <!-- Remove button -->
+  <button mat-icon-button class="remove-btn" matTooltip="Remove field"
+    (click)="$event.stopPropagation(); removed.emit()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <!-- Content preview -->
+  <div class="card-content">
+    @switch (field().type) {
+      @case ('heading') {
+        <div class="preview-heading" [style.font-size]="cfg.size === 'h1' ? '20px' : cfg.size === 'h3' ? '14px' : '17px'">
+          {{ cfg.text || 'Heading' }}
+        </div>
+      }
+      @case ('paragraph') {
+        <div class="preview-para">{{ (cfg.text || '').substring(0, 55) }}{{ (cfg.text || '').length > 55 ? '…' : '' }}</div>
+      }
+      @case ('divider') {
+        <div class="preview-divider"><span>— Divider —</span></div>
+      }
+      @case ('toggle') {
+        <div class="preview-row">
+          <span class="preview-label">{{ cfg.label }}<span *ngIf="cfg.required" class="req">*</span></span>
+          <div class="mini-toggle" [class.on]="cfg.defaultOn"></div>
+        </div>
+      }
+      @case ('range') {
+        <div class="preview-label">{{ cfg.label }}<span *ngIf="cfg.required" class="req">*</span></div>
+        <div class="preview-range">
+          <div class="range-track"><div class="range-fill" [style.width.%]="getPercentage()"></div></div>
+          <span class="range-val">{{ cfg.defaultVal }}</span>
+        </div>
+      }
+      @case ('radio') {
+        <div class="preview-label">{{ cfg.label }}<span *ngIf="cfg.required" class="req">*</span></div>
+        <div class="preview-chips">
+          @for (opt of (cfg.options || []).slice(0,3); track opt) {
+            <span class="chip">{{ opt }}</span>
+          }
+        </div>
+      }
+      @case ('checkbox') {
+        <div class="preview-label">{{ cfg.label }}<span *ngIf="cfg.required" class="req">*</span></div>
+        <div class="preview-chips">
+          @for (opt of (cfg.options || []).slice(0,3); track opt) {
+            <span class="chip">{{ opt }}</span>
+          }
+        </div>
+      }
+      @default {
+        <div class="preview-label">{{ cfg.label }}<span *ngIf="cfg.required" class="req">*</span></div>
+        <div class="preview-input">{{ cfg.placeholder || '—' }}</div>
+      }
+    }
+  </div>
+</div>

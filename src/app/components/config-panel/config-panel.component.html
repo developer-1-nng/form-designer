@@ -1,0 +1,247 @@
+<aside class="config-panel">
+  <div class="panel-header">
+    <mat-icon>tune</mat-icon>
+    <span>Configuration</span>
+  </div>
+
+  @if (!field) {
+    <div class="config-empty">
+      <div class="empty-icon">
+        <mat-icon>touch_app</mat-icon>
+      </div>
+      <p>Select a field on the canvas to configure its properties</p>
+    </div>
+  } @else {
+    <div class="config-scroll">
+      <!-- Field type header -->
+      <div class="field-header">
+        <div class="field-icon" [style.background]="(typeInfo?.color || '#4f8ef7') + '22'" [style.color]="typeInfo?.color || '#4f8ef7'">
+          <mat-icon>{{ typeInfo?.matIcon }}</mat-icon>
+        </div>
+        <div>
+          <div class="field-type">{{ field.type }}</div>
+          <div class="field-name">{{ cfg.label || cfg.text || field.type }}</div>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- HEADING specific -->
+      @if (field.type === 'heading') {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>title</mat-icon> Content</div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Heading Text</mat-label>
+            <input matInput [ngModel]="cfg.text" (ngModelChange)="update('text', $event)" />
+            <mat-icon matSuffix>title</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Size</mat-label>
+            <mat-select [ngModel]="cfg.size" (ngModelChange)="update('size', $event)">
+              <mat-option value="h1">H1 — Large</mat-option>
+              <mat-option value="h2">H2 — Medium</mat-option>
+              <mat-option value="h3">H3 — Small</mat-option>
+            </mat-select>
+            <mat-icon matSuffix>format_size</mat-icon>
+          </mat-form-field>
+        </section>
+      }
+
+      <!-- PARAGRAPH specific -->
+      @if (field.type === 'paragraph') {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>segment</mat-icon> Content</div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Paragraph Text</mat-label>
+            <textarea matInput rows="4" [ngModel]="cfg.text" (ngModelChange)="update('text', $event)"></textarea>
+          </mat-form-field>
+        </section>
+      }
+
+      <!-- Common fields -->
+      @if (showValidation()) {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>edit_note</mat-icon> Basic</div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Label</mat-label>
+            <input matInput [ngModel]="cfg.label" (ngModelChange)="update('label', $event)" />
+            <mat-icon matSuffix>label</mat-icon>
+          </mat-form-field>
+          @if (showPlaceholder()) {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Placeholder</mat-label>
+              <input matInput [ngModel]="cfg.placeholder" (ngModelChange)="update('placeholder', $event)" />
+              <mat-icon matSuffix>text_format</mat-icon>
+            </mat-form-field>
+          }
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Help Text</mat-label>
+            <input matInput [ngModel]="cfg.helpText" (ngModelChange)="update('helpText', $event)" />
+            <mat-icon matSuffix>help_outline</mat-icon>
+          </mat-form-field>
+        </section>
+
+        <section class="config-section">
+          <div class="section-title"><mat-icon>verified</mat-icon> Validation</div>
+          <div class="toggle-row">
+            <mat-slide-toggle color="primary"
+              [checked]="!!cfg.required"
+              (change)="update('required', $event.checked)">
+              Required field
+            </mat-slide-toggle>
+          </div>
+          @if (field.type !== 'range') {
+            <div class="toggle-row">
+              <mat-slide-toggle color="primary"
+                [checked]="!!cfg.disabled"
+                (change)="update('disabled', $event.checked)">
+                Disabled
+              </mat-slide-toggle>
+            </div>
+          }
+          @if (field.type === 'textarea') {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Max Length</mat-label>
+              <input matInput type="number" [ngModel]="cfg.maxLength" (ngModelChange)="update('maxLength', $event)" />
+              <mat-icon matSuffix>format_list_numbered</mat-icon>
+            </mat-form-field>
+          }
+          @if (field.type === 'password') {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Min Length</mat-label>
+              <input matInput type="number" [ngModel]="cfg.minLength" (ngModelChange)="update('minLength', $event)" />
+              <mat-icon matSuffix>password</mat-icon>
+            </mat-form-field>
+          }
+          @if (field.type === 'number') {
+            <div class="row-2">
+              <mat-form-field appearance="outline">
+                <mat-label>Min</mat-label>
+                <input matInput type="number" [ngModel]="cfg.min" (ngModelChange)="update('min', $event)" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Max</mat-label>
+                <input matInput type="number" [ngModel]="cfg.max" (ngModelChange)="update('max', $event)" />
+              </mat-form-field>
+            </div>
+          }
+        </section>
+      }
+
+      <!-- Options editor -->
+      @if (hasOptions()) {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>list</mat-icon> Options</div>
+          @for (opt of cfg.options || []; track $index) {
+            <div class="option-row">
+              <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>Option {{ $index + 1 }}</mat-label>
+                <input matInput [ngModel]="opt" (ngModelChange)="updateOption($index, $event)" />
+              </mat-form-field>
+              <button mat-icon-button class="remove-opt-btn" matTooltip="Remove" (click)="removeOption($index)">
+                <mat-icon>remove_circle_outline</mat-icon>
+              </button>
+            </div>
+          }
+          <button mat-stroked-button class="add-opt-btn" (click)="addOption()">
+            <mat-icon>add</mat-icon> Add Option
+          </button>
+        </section>
+      }
+
+      <!-- Layout for radio/checkbox -->
+      @if (field.type === 'radio' || field.type === 'checkbox') {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>view_list</mat-icon> Display</div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Layout</mat-label>
+            <mat-select [ngModel]="cfg.layout" (ngModelChange)="update('layout', $event)">
+              <mat-option value="vertical">
+                <mat-icon>format_list_bulleted</mat-icon> Vertical
+              </mat-option>
+              <mat-option value="horizontal">
+                <mat-icon>format_align_justify</mat-icon> Horizontal
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </section>
+      }
+
+      <!-- Range settings -->
+      @if (field.type === 'range') {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>tune</mat-icon> Range Settings</div>
+          <div class="row-2">
+            <mat-form-field appearance="outline">
+              <mat-label>Min</mat-label>
+              <input matInput type="number" [ngModel]="cfg.min" (ngModelChange)="update('min', +$event)" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Max</mat-label>
+              <input matInput type="number" [ngModel]="cfg.max" (ngModelChange)="update('max', +$event)" />
+            </mat-form-field>
+          </div>
+          <div class="row-2">
+            <mat-form-field appearance="outline">
+              <mat-label>Step</mat-label>
+              <input matInput type="number" [ngModel]="cfg.step" (ngModelChange)="update('step', +$event)" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Default</mat-label>
+              <input matInput type="number" [ngModel]="cfg.defaultVal" (ngModelChange)="update('defaultVal', +$event)" />
+            </mat-form-field>
+          </div>
+        </section>
+      }
+
+      <!-- Toggle settings -->
+      @if (field.type === 'toggle') {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>toggle_on</mat-icon> Toggle</div>
+          <div class="toggle-row">
+            <mat-slide-toggle color="primary"
+              [checked]="!!cfg.defaultOn"
+              (change)="update('defaultOn', $event.checked)">
+              Default: On
+            </mat-slide-toggle>
+          </div>
+        </section>
+      }
+
+      <!-- Date settings -->
+      @if (field.type === 'date') {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>date_range</mat-icon> Date Range</div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Min Date</mat-label>
+            <input matInput type="date" [ngModel]="cfg.min" (ngModelChange)="update('min', $event)" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Max Date</mat-label>
+            <input matInput type="date" [ngModel]="cfg.max" (ngModelChange)="update('max', $event)" />
+          </mat-form-field>
+        </section>
+      }
+
+      <!-- File settings -->
+      @if (field.type === 'file') {
+        <section class="config-section">
+          <div class="section-title"><mat-icon>folder_open</mat-icon> File Settings</div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Accept Types</mat-label>
+            <input matInput [ngModel]="cfg.accept" (ngModelChange)="update('accept', $event)" placeholder=".pdf,.doc" />
+            <mat-icon matSuffix>attachment</mat-icon>
+          </mat-form-field>
+          <div class="toggle-row">
+            <mat-slide-toggle color="primary"
+              [checked]="!!cfg.multiple"
+              (change)="update('multiple', $event.checked)">
+              Allow multiple files
+            </mat-slide-toggle>
+          </div>
+        </section>
+      }
+
+    </div>
+  }
+</aside>

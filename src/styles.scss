@@ -1,0 +1,94 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$violet-palette,
+    ),
+    typography: 'Plus Jakarta Sans',
+    density: 0,
+  ));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f4f5f8;
+  --bg2: #ffffff;
+  --bg3: #f0f1f5;
+  --bg4: #e8eaef;
+  --border: #e2e4eb;
+  --border2: #d0d3de;
+  --text: #12151e;
+  --text2: #4a4f63;
+  --text3: #8a90a8;
+  --blue: #2563eb;
+  --blue-light: #eff4ff;
+  --blue-mid: #bfcffd;
+  --teal: #0d9488;
+  --teal-light: #f0fdfa;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --pink: #db2777;
+  --pink-light: #fdf2f8;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --shadow-sm: 0 1px 3px rgba(18,21,30,.06), 0 1px 2px rgba(18,21,30,.04);
+  --shadow: 0 4px 12px rgba(18,21,30,.08), 0 1px 4px rgba(18,21,30,.05);
+  --shadow-md: 0 8px 24px rgba(18,21,30,.1), 0 2px 8px rgba(18,21,30,.06);
+  --shadow-lg: 0 20px 48px rgba(18,21,30,.12), 0 4px 16px rgba(18,21,30,.08);
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+/* Critical: html and body must be exactly 100vh with no overflow */
+html, body {
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+  vertical-align: middle;
+  user-select: none;
+  line-height: 1;
+}
+
+.fill-icon {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
+}
+
+/* Angular Material overrides */
+.mat-mdc-button, .mat-mdc-raised-button,
+.mat-mdc-stroked-button, .mat-mdc-icon-button {
+  font-family: var(--font) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.01em !important;
+}
+.mdc-button__label { display: flex; align-items: center; gap: 6px; }
+
+/* Prevent Material form fields from blowing out flex containers */
+mat-form-field {
+  width: 100%;
+}
+.mat-mdc-form-field {
+  font-family: var(--font) !important;
+}
+
+/* Thin scrollbars everywhere */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
