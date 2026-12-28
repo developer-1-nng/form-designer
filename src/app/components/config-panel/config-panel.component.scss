@@ -1,6 +1,7 @@
 /* Styles moved from inline config-panel component */
 .config-panel {
   width: 256px;
+  max-height: 100%; /* keep within the layout so .config-scroll can scroll */
   flex-shrink: 0;
   background: #fff;
   border-left: 1px solid var(--border);
