@@ -1,5 +1,6 @@
 .app-shell {
     height: 100vh;
+    height: 100dvh; /* excludes mobile browser toolbars */
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -21,4 +22,19 @@
     min-height: 0;
     overflow: auto;
     justify-content: center;
+}
+
+app-schema-view {
+    min-width: 0;
+}
+
+/* Too narrow for three columns: stack palette, canvas and settings. */
+@media (max-width: 900px) {
+    .design-layout {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 12px;
+        overflow-y: auto;
+    }
 }

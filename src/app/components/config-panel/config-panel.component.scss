@@ -129,3 +129,16 @@ mat-form-field {
 ::ng-deep .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__trailing {
   border-radius: 0 8px 8px 0 !important;
 }
+
+@media (max-width: 900px) {
+  :host {
+    flex: none;
+  }
+
+  .config-panel {
+    width: 100%;
+    max-height: 320px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}

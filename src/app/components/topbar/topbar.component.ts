@@ -36,17 +36,17 @@ import { MatTabsModule } from '@angular/material/tabs';
 
         <button mat-stroked-button (click)="onClear()" matTooltip="Clear canvas">
           <span class="material-symbols-rounded">delete_sweep</span>
-          Clear
+          <span class="btn-label">Clear</span>
         </button>
 
         <button mat-stroked-button class="sample-btn" (click)="sampleLoad.emit()" matTooltip="Load sample job application form">
           <span class="material-symbols-rounded">auto_awesome</span>
-          Sample
+          <span class="btn-label">Sample</span>
         </button>
 
         <button mat-flat-button color="primary" (click)="tabChange.emit('preview')" matTooltip="Preview rendered form">
           <span class="material-symbols-rounded fill-icon">play_circle</span>
-          Preview
+          <span class="btn-label">Preview</span>
         </button>
       </div>
     </header>

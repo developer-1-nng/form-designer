@@ -1,5 +1,6 @@
 :host {
     width: 35%;
+    min-width: min(100%, 448px);
 }
 
 .preview-wrap {
@@ -85,6 +86,7 @@
 }
 
 .preview-field-wrap {
+    min-width: 0; /* let grid columns shrink below the inputs' default width */
     display: flex;
     flex-direction: column;
 }
@@ -178,4 +180,24 @@
 
 ::ng-deep .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__trailing {
     border-radius: 0 8px 8px 0 !important;
+}
+
+@media (max-width: 600px) {
+    .preview-wrap {
+        padding: 16px 12px;
+    }
+
+    .preview-card {
+        padding: 20px;
+    }
+
+    .preview-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .cols-2,
+    .cols-3 {
+        grid-template-columns: 1fr;
+    }
 }

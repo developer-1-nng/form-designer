@@ -201,3 +201,21 @@
   color: var(--blue);
   background: var(--blue-light);
 }
+
+@media (max-width: 900px) {
+  :host {
+    width: 100%;
+    margin: 0;
+    flex: 1 0 320px;
+    min-height: 0;
+  }
+
+  .canvas-area {
+    min-width: 0;
+    padding: 0;
+  }
+
+  app-field-card {
+    min-width: 0;
+  }
+}
