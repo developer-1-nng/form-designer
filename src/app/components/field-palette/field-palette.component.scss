@@ -94,3 +94,30 @@
   cursor: grabbing;
   opacity: .7;
 }
+
+@media (max-width: 900px) {
+  :host {
+    flex: none;
+  }
+
+  .palette {
+    width: 100%;
+    max-height: 190px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .palette-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 4px;
+  }
+
+  .group-label {
+    grid-column: 1 / -1;
+  }
+
+  .field-item {
+    margin-bottom: 0;
+  }
+}
