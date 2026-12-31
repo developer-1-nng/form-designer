@@ -1,6 +1,6 @@
 # Form Designer — Angular Portfolio Project
 
-A professional drag-and-drop form designer built with Angular 19 + Angular Material.
+A professional drag-and-drop form designer built with Angular 21 + Angular Material.
 
 ## Features
 - 🎨 **Design Tab** — Drag fields from palette → canvas. 1/2/3 column layout per row
@@ -14,8 +14,8 @@ Pickers: date, time, range slider, file upload
 Layout: heading, paragraph, divider
 
 ## Stack
-- Angular 19 (standalone components, signals)
-- Angular Material 19 (M3 theme)
+- Angular 21 (standalone components, signals)
+- Angular Material 21 (M3 theme)
 - Material Symbols Rounded icons
 - Plus Jakarta Sans + DM Mono fonts
 
